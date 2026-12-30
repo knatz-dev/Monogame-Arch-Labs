@@ -1,0 +1,22 @@
+
+Pong	
+01-Pong - Basic record struct components (Position, Velocity, BoxCollider), tag components (PlayerControlled, Ball), and basic World.Query loops.
+Tower of Hanoi
+02-TowerOfHanoi - 
+Breakout
+03-Breakout - Runtime entity destruction (CommandBuffer.Destroy()), component removal/addition (sticky paddle or multiball power-ups), and level grid spawning.
+Space Invaders
+04-SpaceInvaders - Batch entity updates (moving an entire alien fleet together), cooldown timer components, and projectile-enemy collision queries.
+Asteroids
+05-Asteroids - Entity splitting/spawning on death (large asteroid -> two medium asteroids), screen-wrapping systems, and rotation/inertia physics.
+Vampire Survivors Clone
+06-Survivors - High-entity-count stress testing (500+ enemies), spatial hashing or simple distance checks, XP gem pickup systems, and wave spawners.
+Sokoban / Grid Puzzle
+07-Sokoban - Discrete turn-based systems (systems that only run on keypress instead of every Update frame), grid coordinate components, and undo state stacks.
+
+
+How to Approach Each Build
+
+• Keep components pure data: Use record struct with zero methods (e.g., public record struct Health(int Current, int Max);).
+• Put all logic in systems: Write small, single-purpose systems like MovementSystem, CollisionSystem, and RenderSystem that query Labs.Core components.
+• Use CommandBuffer for structural changes: Whenever a system creates, destroys, or adds/removes components during a query loop, record the change in an Arch CommandBuffer and call Playback() after the loop finishes.
