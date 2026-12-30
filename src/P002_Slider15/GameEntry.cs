@@ -21,7 +21,7 @@ internal sealed class GameEntry : Game
     private int _windowYOffset;
     private readonly World _world;
 
-    private Vector2 ScreenCenter => new(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 2f);
+    // private Vector2 ScreenCenter => new(GraphicsDevice.Viewport.Width / 2f, GraphicsDevice.Viewport.Height / 2f);
 
     public GameEntry()
     {
@@ -51,7 +51,7 @@ internal sealed class GameEntry : Game
         );
 
         int r, c;
-        for (int i = 0; i < 15; i++)
+        for (int i = 0; i < Math.Pow(Globals.BOARD_SIZE, 2) - 1; i++)
         {
             r = i / Globals.BOARD_SIZE;
             c = i % Globals.BOARD_SIZE;
@@ -95,7 +95,7 @@ internal sealed class GameEntry : Game
 
         // Cell padding and border
         int padding = 4;        // Gap around each tile (total spacing between neighbors = 2 * padding)
-        int borderThickness = 3; // Inside border width
+        int dropShadow = 3; // Inside border width
 
         // Matrix boardTransform = Matrix.CreateTranslation(boardOffsetX, boardOffsetY, 0f);
         // _spriteBatch?.Begin(transformMatrix: boardTransform);
@@ -116,16 +116,16 @@ internal sealed class GameEntry : Game
 
             // Inner fill bounds after border
             Rectangle inner = new Rectangle(
-                outer.X + borderThickness,
-                outer.Y + borderThickness,
-                Math.Max(0, outer.Width - borderThickness * 2),
-                Math.Max(0, outer.Height - borderThickness * 2)
+                outer.X + dropShadow,
+                outer.Y + dropShadow,
+                Math.Max(0, outer.Width - dropShadow * 2),
+                Math.Max(0, outer.Height - dropShadow * 2)
             );
 
-            // 1. Border 
-            Color borderColor = Color.DarkSlateGray;
-            _spriteBatch?.Draw(_pixel, new Rectangle(outer.X, outer.Bottom - borderThickness, outer.Width, borderThickness), borderColor); // Bottom
-            _spriteBatch?.Draw(_pixel, new Rectangle(outer.Right - borderThickness, outer.Y + borderThickness, borderThickness, Math.Max(0, outer.Height - borderThickness * 2)), borderColor); // Right
+            // 1. Drop Shadow
+            Color shadowColor = Color.DarkSlateGray;
+            _spriteBatch?.Draw(_pixel, new Rectangle(outer.X, outer.Bottom - dropShadow, outer.Width, dropShadow), shadowColor); // Bottom
+            _spriteBatch?.Draw(_pixel, new Rectangle(outer.Right - dropShadow, outer.Y + dropShadow, dropShadow, Math.Max(0, outer.Height - dropShadow * 2)), shadowColor); // Right
 
             // 2. Tile fill
             _spriteBatch?.Draw(_pixel, inner, Color.Gold);
